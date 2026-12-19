@@ -1,0 +1,8 @@
+# Windows PowerShell. These are optional environment variables.
+$env:APP_PORT = "8623"
+$env:APP_DATA = Join-Path $env:LOCALAPPDATA 'JiangAnWalk\data'
+$env:APP_NO_OPEN = "1"
+# Optional interpreter if py -3 or python is unavailable
+# $env:APP_PY = (Get-Command python.exe).Source
+# Start from the project folder
+& '.\启动.cmd'

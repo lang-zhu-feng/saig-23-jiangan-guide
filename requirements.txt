@@ -1,0 +1,3 @@
+# Windows runtime: CPython >= 3.10, standard library only.
+# Optional browser regression: Node.js 24, playwright 1.62.1, installed Edge.
+# Optional historical source audit only: pypdf==6.21.4.

@@ -1,0 +1,86 @@
+:root{color-scheme:light;--focus:#934205}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.hero :focus-visible{outline-color:#ffdb88}
+#zoom button:focus-visible,#sites button:focus-visible,#mapCanvas:focus-visible,.credits a:focus-visible{outline-offset:-4px}
+#markers button:focus-visible{outline:3px solid #062122;outline-offset:1px;z-index:4}
+#zoom button:focus-visible{position:relative}
+#markers button[aria-pressed=true]{border-width:3px}
+#guideStart{position:fixed;top:-200px;left:10px;background:var(--paper);color:var(--sea);padding:10px;z-index:8}
+#guideStart:focus{top:8px}
+#desk>div.line{background:var(--paper);position:sticky;top:-1px;z-index:1;padding:3px 0}
+#desk{scroll-padding-top:60px}
+#msg,#trouble{z-index:5}
+#seek{height:34px}
+#quick button:active,#sites button:active,button:not(:disabled):active{box-shadow:inset 0 0 0 2px currentColor}
+#sites button,#quick button,.maptools button,#nearby button{transition:background-color .12s}
+textarea::placeholder{color:#606e69;opacity:1}
+textarea,input:not([type=range]),select{border-color:#758e86}
+#answer a{padding-inline:2px}
+#fact{min-width:0;text-overflow:ellipsis}
+.hero .line{flex-wrap:wrap;gap:5px}
+.controls{flex-wrap:wrap}
+#next{white-space:nowrap}
+@media screen and (min-width:761px) and (max-height:800px){
+ nav{min-height:58px}main{padding-top:13px}
+ .hero{padding:14px 22px 16px}#name{font-size:32px;margin-top:4px}
+ .controls{margin-top:12px}#timeline,#audio:not(:empty){margin-top:5px}
+ #addressCard{padding:9px 20px;margin-top:9px}
+ .paper{padding:14px 20px;margin-top:9px}
+ .title{margin:12px 0 5px;padding-top:10px}
+ #quick{margin-top:8px}#quick button{min-height:34px}
+ #answer{line-height:1.72}#refs{margin-top:7px}
+}
+@media(max-width:760px){
+ .mapAction button,.mapAction a,#quick button,#nearby button,#zoom button,summary{min-height:44px}
+ .mapAction a{display:flex;align-items:center}
+ #addressCard summary{padding-top:9px;min-height:36px}
+ #markers button{height:35px;width:35px}
+ #q,#key,select{font-size:16px}
+ #answer a{padding:3px}
+ dialog{padding:14px}#tasks article{padding:11px}
+ #ticket{display:flex;gap:8px;flex-wrap:wrap}#ticket label{width:100%;min-width:0}
+ #ticket select{font-size:14px}
+ #seek{height:42px}
+ nav #lang{font-size:14px}
+ .mapAction{gap:3px}
+}
+@media screen and (prefers-color-scheme:dark){
+ :root{color-scheme:dark;--ink:#ebf4f0;--line:#405953;--sea:#8de4c5;--mist:#23463e;--paper:#182825;--focus:#ffcf84}
+ body{background:#0c1717}
+ .brand,#geoStatus,#sites button:hover,#sites .chosen{color:#a6f0d8}
+ small,#sites i,#geoInfo,#guidance,#origin,article p,dialog p{color:#c1d5ce}
+ #q,input:not([type=range]),select,textarea{background:#101e1c;color:var(--ink);border-color:#78938b}
+ textarea::placeholder{color:#aec2be}
+ #find,#send,#locate,#login button,#tasks button,#retry,#choices button{color:#f5fffb;background:#176957}
+ .soft:not(.plain),#quick button,#mapView,#nearby button{color:#a7f0d6;background:#22463e}
+ #quick button:hover,#nearby button:hover,#mapView:hover{background:#2f5c51}
+ .hero{box-shadow:inset 0 0 0 1px #387363}
+ .hero button:not(#play){background:#123e38}
+ #addressCard{background:var(--paper)}
+ #sites button:not(.chosen){background:transparent;color:var(--ink)}
+ #sites button.chosen,#sites button:hover{color:#b7ffe7;background:#264e43}
+ #sites button.chosen i{color:#aaf7d8}
+ #distance,#explain[open] summary,#notice{color:#ffc68f}
+ #nearby button[aria-pressed=true],#msg,#trouble{color:#ffdfaf;background:#4d3420}
+ .fieldError:not(:empty),#tileProblem:not([hidden]){background:#542921;color:#ffd8c8}
+ #q[aria-invalid=true],#key[aria-invalid=true]{border-color:#ff927d}
+ article{background:#213834}
+ dialog::backdrop{background:#020709cc}
+ .credits{background:#112924f5}.credits a{color:#bdf7e0}
+ #zoom button{background:#193a34;color:#ddfff0;border:1px solid #53736d}
+ #markers button{background:#174f46;color:white;border-color:#e0fff5}
+ #markers button[aria-pressed=true]{background:#a23d19;border-color:#fff3cb}
+ #markers button:focus-visible{outline-color:#ffcf84;box-shadow:0 0 0 5px #141923}
+ #mapCanvas:focus-visible{outline:4px solid #ffcf84}
+ @media(max-width:760px){#sites button:not(.chosen){background:var(--paper)}}
+}
+@media (max-width:760px){
+ #sites button[aria-pressed=false]{scroll-snap-align:start}
+ #quick,#sites{scroll-padding-inline:2px}
+}
+@media print{
+ :root{color-scheme:light;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body,main{background:white}#guideStart,button,#ask,#zoom,#quick,#msg,#trouble,#timeline,#desk,footer,.maptools,#sites{display:none!important}
+ #markers button{display:block!important}
+ .grid{display:block}article,.mapWindow,#addressCard{break-inside:avoid}
+}

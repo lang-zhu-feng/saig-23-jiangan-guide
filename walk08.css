@@ -1,0 +1,54 @@
+.grid{grid-template-columns:minmax(350px,39%) minmax(0,1fr);gap:22px}
+main,nav{width:min(1220px,94%)}main{padding-top:20px}nav{min-height:70px}
+aside{padding:14px}.maptools,.mapAction,#addressCard .line{display:flex;align-items:center;gap:8px}
+.maptools{margin-bottom:10px}.maptools button{flex:1;padding:8px;font-size:15px}
+#mapView{color:var(--sea);background:#e9f2eb}
+.mapWindow{position:relative;height:374px;border-radius:13px;overflow:hidden;background:#ebe9dd;isolation:isolate}
+#mapCanvas,#markers{position:absolute;inset:0;width:100%;height:100%}
+#mapCanvas{touch-action:none;cursor:grab}
+#mapCanvas:active{cursor:grabbing}.picking #mapCanvas{cursor:crosshair}
+#markers{pointer-events:none}
+#markers button{position:absolute;border-radius:50%;width:32px;height:32px;min-height:0;padding:0;background:#185948;color:white;border:2px solid #fffef8;box-shadow:0 2px 5px #23413755;transform:translate(-50%,-50%);font:700 13px/1 Consolas,monospace;pointer-events:auto}
+#markers button[aria-pressed=true]{background:#a9401c;z-index:1;box-shadow:0 0 0 4px #cb6c3c45,0 2px 6px #33130055}
+#markers button:hover{z-index:2;transform:translate(-50%,-50%) scale(1.1)}
+.picking #markers button{pointer-events:none;opacity:.65}
+#zoom{position:absolute;top:10px;right:9px;display:grid;box-shadow:0 1px 6px #20393321;border-radius:9px;overflow:hidden}
+#zoom button{padding:3px;min-width:40px;min-height:39px;border-radius:0;font-size:19px;background:#fffffff5;color:#164f42}
+#zoom #fit{font-size:13px}.credits{position:absolute;bottom:0;right:0;background:#ffffffe6;font-size:10px;line-height:19px;padding:0 6px;white-space:nowrap}
+.credits a{text-decoration:none}#mapPane .mapAction{display:flex;padding:3px 0}
+.mapAction button,.mapAction a{font-size:13px;min-height:36px;padding:6px 4px}
+.mapAction a{margin-left:auto}
+#geoInfo,#geoStatus,#tileProblem,#origin,#distance{font-size:13px}
+#geoInfo{color:#596761;margin:4px 0 9px}#geoStatus{font-weight:600;color:#244942}
+#nearby{display:grid;gap:5px}
+#nearby button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;font-size:14px;background:#f2f5f1;color:#194e42;min-height:39px;padding:6px 10px}
+#nearby button b,#sites button small{white-space:nowrap;margin-left:auto}#nearby button[aria-pressed=true]{background:#ffecd5;color:#8e3418}
+#mapPane{margin-bottom:13px;border-bottom:1px solid var(--line);padding-bottom:8px}
+#mapPane+.line{padding:0 6px 8px}
+#sites{max-height:309px;overflow:auto;scrollbar-width:thin}
+#sites button{min-height:44px;padding:10px 7px;font-size:14px}
+#sites button.chosen:after{margin-left:0}#sites button small{font-size:12px}
+#addressCard{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-top:12px}
+#addressCard .line{justify-content:space-between;align-items:baseline}#addressCard summary{font-size:13px;font-weight:500;padding:3px 0 0}
+#addrSource,#distance{font-size:13px}#navigate{white-space:nowrap;font-size:14px;font-weight:bold}
+#origin p{margin-top:6px}#origin{color:#465e55}
+#distance{color:#97411c}#explain[open] summary{color:#94411b}
+.fieldError:not(:empty),#tileProblem:not([hidden]){padding:8px;color:#992d17;font-size:14px;background:#fff1df;border-radius:7px;margin:5px 0}
+[aria-invalid=true]{border-color:#a1321b}
+.paper{padding:20px 23px;margin-top:12px}#quick button{font-size:13px;padding:5px 10px}
+@media(max-width:940px){.grid{grid-template-columns:325px minmax(0,1fr);gap:12px}aside,.paper{padding:12px}.mapWindow{height:345px}}
+@media(max-width:760px){
+.grid{display:flex;gap:8px}.maptools{margin-bottom:0}.maptools button{min-height:42px;font-size:14px}
+.mapWindow{height:clamp(286px,43dvh,385px)}
+#mapPane{margin-bottom:0}#sites{max-height:none}#sites button{padding:6px 10px}
+#addressCard{padding:9px 12px;margin-top:8px}#addressCard .line{font-size:14px}
+#navigate{font-size:13px}#addressCard summary{font-size:12px}
+.paper{margin-top:8px;padding:14px}nav{min-height:60px}main{padding-top:9px}
+#quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}#quick button{flex-shrink:0}
+#quick button:focus-visible,#sites button:focus-visible{outline-offset:-3px}
+}
+@media(max-width:355px){.mapAction{gap:2px}.mapAction button,.mapAction a{font-size:12px}.credits{font-size:9px}}
+#nearestLabel:not(:empty){display:block;margin:9px 0 5px}
+#sites button{overflow-wrap:anywhere}
+@media(max-width:760px){#sites button{max-width:100%;white-space:normal}#sites i{white-space:nowrap}}
+

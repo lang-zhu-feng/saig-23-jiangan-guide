@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听见江岸 · 老街导览</title><link rel="stylesheet" href="/guide.css">
+<link rel="stylesheet" href="/walk08.css"><link rel="stylesheet" href="/theme09.css"></head><body>
+<a id="guideStart" href="#q">跳到提问 · Ask</a>
+<header><nav>
+<div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 33V18a16 16 0 0 1 32 0v15M10 33V18a10 10 0 0 1 20 0v15M16 33V18a4 4 0 0 1 8 0v15M2 34h36"/></svg><div>听见江岸<small>JIANG’AN AUDIO WALK</small></div></div>
+<button id="reset" class="plain">新游客</button>
+<select id="lang" aria-label="讲解语言 · Language"><option value="auto">自动 / Auto</option><option value="en">English</option><option value="zh">中文</option></select>
+</nav></header>
+<main>
+<div id="msg" role="status" hidden></div>
+<div id="trouble" hidden role="alert"><span id="warning"></span> <button id="retry">重试</button></div>
+<div class="grid" id="tour" hidden>
+<aside>
+<div class="maptools"><button id="mapView" aria-expanded="true" aria-controls="mapPane">街区地图</button><button id="locate">◎ 定位找附近</button></div>
+<div id="mapPane">
+<div class="mapWindow" id="frame"><canvas id="mapCanvas" tabindex="0" aria-label="街区地图"></canvas><div id="markers"></div>
+<div id="zoom"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button><button id="fit">全图</button></div>
+<div class="credits"><a target="_blank" rel="noreferrer" href="https://openfreemap.org/">OpenFreeMap</a> <a target="_blank" rel="noreferrer" href="https://openmaptiles.org/">© OpenMapTiles</a> <a target="_blank" rel="noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+</div>
+<div id="tileProblem" hidden><span></span> <button id="reloadMap" class="soft"></button></div>
+<div class="line mapAction"><button id="pick" class="plain"></button><button id="clearGeo" class="plain" hidden></button><a id="geoExport" href="/locations" download></a></div>
+<p id="geoStatus" role="status"></p><p id="geoInfo"></p>
+<small id="nearestLabel"></small><div id="nearby"></div>
+</div>
+<div class="line"><b id="directory">建筑目录</b><small id="count"></small></div>
+<div id="sites"></div><a href="/sources" id="download" download>↓ 下载逐条出处</a></aside>
+<div class="stage">
+<section class="hero">
+<svg class="arches" viewBox="0 0 360 210" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" aria-hidden="true">
+<defs><g id="arch"><path d="M0 84V28a23 23 0 0 1 46 0v56H0M5 84V28a18 18 0 0 1 36 0v56M5 28H41M23 10V84M5 49H41M5 67H41M10 16L23 28L36 16M0 25H5M41 25H46M0 30H5M41 30H46"/><path d="M-4 88H50V84H-4Z M-4 1H50 M-4 4H50"/></g>
+<pattern id="windows" width="62" height="107" patternUnits="userSpaceOnUse"><use href="#arch" x="7" y="10"/><path d="M0 0H62 M0 4H62 M0 101H62 M0 104H62 M0 9V98M60 9V98"/></pattern></defs>
+<g transform="translate(15 65) skewY(-9)"><path d="M0 0H370V210H0Z" fill="url(#windows)"/><path d="M-6 0V-8H370M-10 -11H370M0 -15H370M0 -18H370M0 -22H370"/></g></svg>
+<div class="line"><b id="no"></b><button id="next"></button></div>
+<h1 id="name"></h1><p id="en"></p>
+<div class="controls"><button id="play" disabled>▶ 听讲解</button><button id="stop" disabled>停止</button><button id="mic">语音提问</button></div>
+<div id="timeline" hidden><input type="range" aria-label="播放进度" id="seek" min="0" max="1" step=".1" value="0"><output id="clock"></output></div>
+<div id="audio" role="status"></div><div id="micState" role="status"></div>
+<button hidden id="typeInstead">改用键盘 ↓</button>
+</section>
+<section id="addressCard">
+<div class="line"><div><b id="address"></b> <a id="addrSource" target="_blank" rel="noreferrer"></a><div id="distance"></div></div>
+<a id="navigate" target="_blank" rel="noreferrer"></a></div>
+<details id="explain"><summary id="pointInfo"></summary><div id="origin"></div></details>
+</section>
+<section class="paper">
+<form id="ask" novalidate><textarea id="q" rows="1" aria-describedby="qError" autocomplete="off" aria-label="输入问题" placeholder="输入问题"></textarea><button id="find">查找答案</button></form>
+<p id="qError" class="fieldError" role="alert"></p><div id="quick"></div>
+<div class="line title"><h2 id="question"></h2><small id="mode"></small></div>
+<div id="answer" role="status"></div><div id="choices"></div>
+<details id="refs"><summary>核对原文定位</summary><div id="sources"></div></details>
+</section>
+<p id="guidance"></p>
+</div></div>
+<footer><button class="plain" id="openDesk">资料核对工作台</button><small id="privacy"></small></footer>
+</main>
+<dialog id="desk" aria-labelledby="deskTitle"><div class="line"><h2 id="deskTitle">史实核对</h2><button id="closeDesk" class="soft">关闭</button></div>
+<form id="login" novalidate><label>工作凭据<input type="password" id="key" required autocomplete="current-password" aria-describedby="keyError"></label><p id="keyError" class="fieldError" role="alert"></p><button>登录</button><p>仅限获授权的讲解员和资料核对员。请向管理员领取工作凭据。游客无需注册或登录。</p></form>
+<div id="work" hidden>
+<div class="line"><b id="role"></b><button id="logout" class="soft">退出账号</button></div>
+<form id="ticket" hidden><label>从当前讲解选择史实<select id="fact"></select></label>
+<select aria-label="核对原因" id="reason"><option>核对引文</option><option>核对译文</option><option>核对地址</option><option>核对年代</option></select> <button id="send">提交核对</button></form>
+<p role="status" tabindex="-1" id="badge"></p><div id="tasks"></div></div>
+<p id="notice" role="status"></p></dialog>
+<script src="/ui.js"></script><script src="/walk08.js"></script><script src="/guide.js"></script><script src="/desk.js"></script>
+</body></html>
